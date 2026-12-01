@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Статистикалық функциялар — 8-сынып информатика</title>
+<style>
+:root{--bg:#f2f9ff;--card:#fff;--ink:#12324a;--sky:#2b9cf0;--sky2:#d9efff;--ok:#1a9d5a;--bad:#d64545;--line:#b7dcf7;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e2233;--card:#15324a;--ink:#eaf5ff;--sky:#5bb8ff;--sky2:#1d4260;--ok:#4cd68b;--bad:#ff7b7b;--line:#2c5878}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:20px/1.55 "Nunito","Segoe UI",Arial,sans-serif}
+header{background:linear-gradient(135deg,#2b9cf0,#7ccbff);color:#fff;padding:28px 16px;text-align:center}
+header h1{margin:0 0 6px;font-size:2rem}
+main{max-width:980px;margin:auto;padding:16px}
+section{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:20px;margin:20px 0}
+h2{margin:0 0 12px;color:var(--sky);font-size:1.5rem}
+.badge{display:inline-block;background:var(--sky2);border-radius:999px;padding:4px 14px;margin:3px;font-weight:700}
+.sc{float:right;background:var(--sky);color:#fff;border-radius:999px;padding:2px 14px;font-size:1rem}
+.wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:560px}
+th,td{border:1px solid var(--line);padding:8px;text-align:center}
+th{background:var(--sky2)}
+input,select,textarea,button{font:inherit;color:var(--ink)}
+input[type=text],textarea,select{background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:8px 12px;width:100%}
+td input{width:150px;text-align:center}
+textarea{min-height:70px}
+button{background:var(--sky);color:#fff;border:0;border-radius:14px;padding:12px 24px;font-weight:700;cursor:pointer}
+button.alt{background:var(--sky2);color:var(--ink)}
+button:disabled{opacity:.5;cursor:not-allowed}
+.fb{display:block;font-size:.8rem;min-height:1.2em}.ok{color:var(--ok)}.bad{color:var(--bad)}
+.sample{background:var(--sky2);font-weight:700}
+code{background:var(--sky2);padding:2px 8px;border-radius:8px}
+.row{display:flex;gap:12px;flex-wrap:wrap}.row>*{flex:1 1 220px}
+label.o{display:block;margin:6px 0}
+.lock{opacity:.45;pointer-events:none}
+#msg{font-weight:700;margin:10px 0}
+@media(max-width:600px){body{font-size:18px}}
+.qz{background:var(--bg);border:2px dashed var(--line);border-radius:16px;padding:12px 16px;margin:12px 0}.qz input[type=text]{max-width:200px}.qf{font-weight:700;min-height:1.4em}.note{background:var(--sky2);border-radius:12px;padding:8px 14px;font-size:.85rem}.emo{display:flex;gap:10px;flex-wrap:wrap}.emo button{background:var(--sky2);color:var(--ink);font-size:1rem;border:3px solid transparent;display:flex;flex-direction:column;align-items:center;min-width:130px}.emo button b{font-size:2.2rem;line-height:1.1}.emo button.sel{border-color:var(--sky);background:var(--card)}.stars button{background:none;color:var(--line);font-size:2.4rem;padding:0 4px}.stars button.on{color:#f5b301}</style></head><body>
+<header><h1>📊 Статистикалық функциялар</h1><div>СРЗНАЧ() · МАКС() · МИН()</div></header>
+<main>
+<section id="s1"><h2>1. Басты бет және ҚМЖ</h2>
+<p><b>Сабақ:</b> Статистикалық функциялар (СРЗНАЧ(), МАКС(), МИН()) &nbsp; <b>Сынып:</b> 8-сынып</p>
+<p><b>Оқу мақсаты:</b> 8.2.2.3 — электрондық кестеде статистикалық функцияларды қолдану</p>
+<p><span class="badge">⚖️ Әділдік пен жауапкершілік</span><span class="badge">📜 Заң мен тәртіп</span></p>
+<div class="wrap"><table><tr><th>Уақыты</th><th>Кезеңдері</th><th>Бағалау</th><th>Ресурстар</th></tr>
+<tr><td>45 мин</td><td>Үй тапсырмасы → Теория → Жұптық жұмыс → Жеке жұмыс → Қорытынды</td><td>2 + 4 + 4 = 10 балл</td><td>Осы сайт, электрондық кесте, дәптер</td></tr></table></div>
+<h3>Оқушының деректері</h3>
+<div class="row"><input type="text" id="nm" placeholder="Аты-жөні"><input type="text" id="cl" placeholder="Сыныбы (мысалы, 8 «А»)"></div>
+<div id="msg" class="bad">⚠️ Тапсырмаларды орындау үшін аты-жөні мен сыныбыңызды енгізіңіз.</div>
+</section>
+<div id="work" class="lock">
+<section><h2>2. Үй тапсырмасын тексеру — «Әділ сарапшы» <span class="sc">2 балл</span></h2>
+<p><b>1)</b> Формула қандай таңбадан басталады?</p>
+<label class="o"><input type="radio" name="q1" value="="> =</label><label class="o"><input type="radio" name="q1" value="#"> #</label><label class="o"><input type="radio" name="q1" value="@"> @</label>
+<p><b>2)</b> Үй жұмысынан тапқан 1 қатеңізді адал жазып, қалай түзеткеніңізді көрсетіңіз:</p>
+<textarea id="q2" placeholder="Мысалы: формуланы = таңбасынсыз жазыпты, түзеттім..."></textarea>
+<p><b>Өзін-өзі адал бағалау:</b></p>
+<select id="self"><option value="0">0 балл</option><option value="1">1 балл</option><option value="2">2 балл</option></select>
+<small>Әділдік: баға жауаптарыңызға сай болуы керек (1-сұрақ дұрыс — 1 б, 2-сұрақ толтырылса — 1 б).</small>
+</section>
+<section><h2>3. Қысқаша теория — «Мәліметтер детективі»</h2>
+<p>🔹 <code>=СРЗНАЧ(диапазон)</code> — <b>орташа мән</b> (сандардың қосындысын санына бөледі).</p>
+<p>🔹 <code>=МАКС(диапазон)</code> — <b>ең үлкен мән</b>.</p>
+<p>🔹 <code>=МИН(диапазон)</code> — <b>ең кіші мән</b>.</p>
+<p>🔹 <b>Диапазон</b> — ұяшықтар тобы. Қос нүкте <code>:</code> «бастап... дейін» дегенді білдіреді: <code>C2:G2</code> — C2-ден G2-ге дейінгі ұяшықтар.</p>
+<p>📜 Заң: формула әрдайым <code>=</code> таңбасынан басталады. Тәртіп: функция атын, жақшаны және диапазонды дәл жазыңыз.</p>
+</section>
+<section><h2>4. 1-тапсырма — жұптық жұмыс — «Әділ төреші» <span class="sc">4 балл</span></h2>
+<p>«Таза аула және тәртіп» акциясы (жиналған қоқыс, кг). Бос ұяшықтарға формула (мысалы <code>=СРЗНАЧ(C3:G3)</code>) немесе нәтиже санын жазыңыз.</p>
+<div class="wrap"><table id="t1"></table></div>
+<p><b>Жұптық әділ қорытынды</b> (1 сөйлем):</p><input type="text" id="pc" placeholder="Мысалы: Ең белсенді сынып — 8 «В», себебі...">
+</section>
+<section><h2>5. 2-тапсырма — жеке жұмыс — «Тәртіп есепшісі» <span class="sc">4 балл</span></h2>
+<p>Апталық уақыт кестесі (минутпен). Қалған күндерге формула немесе мән жазыңыз.</p>
+<div class="wrap"><table id="t2"></table></div>
+<p><b>Жеке әділ қорытынды</b> — қай іске ең аз уақыт кетеді және оны қалай жақсартасыз?</p><textarea id="ic"></textarea>
+</section>
+<section><h2>6. Бекіту тапсырмасы — «Тез тексеріс — өзіңді тексер»</h2>
+<p class="note">⚖️ Бұл тапсырма тек өзіңді тексеру үшін. Жауаптарың бағаға қосылмайды, мұғалімге жіберілмейді және ешқайда сақталмайды — сондықтан адал жауап бер!</p>
+<div class="qz"><p><b>1)</b> Қай формула B2:B6 ұяшықтарының <b>орташа мәнін</b> табады?</p>
+<label class="o"><input type="radio" name="b1" value="0"> =МАКС(B2:B6)</label><label class="o"><input type="radio" name="b1" value="1"> =СРЗНАЧ(B2:B6)</label><label class="o"><input type="radio" name="b1" value="0"> =МИН(B2:B6)</label><div class="qf" id="f1"></div></div>
+<div class="qz"><p><b>2)</b> Ұяшықтарда 12, 7, 19, 4 сандары тұр. <code>=МАКС(...)</code> нәтижесі қандай?</p><input type="text" id="b2" inputmode="decimal" placeholder="Жауабың"><div class="qf" id="f2"></div></div>
+<div class="qz"><p><b>3)</b> Формуладағы қатені тап: <code>СРЗНАЧ(C2:G2)</code></p>
+<label class="o"><input type="radio" name="b3" value="1"> Басында «=» таңбасы жоқ</label><label class="o"><input type="radio" name="b3" value="0"> Диапазондағы «:» артық</label><label class="o"><input type="radio" name="b3" value="0"> Жақша жабылмаған</label><div class="qf" id="f3"></div></div>
+</section>
+<section><h2>7. Кері байланыс</h2>
+<p><b>1) Сабақты қалай түсіндің?</b></p>
+<div class="emo" id="emo"><button data-e="😃 Өте түсінікті"><b>😃</b>Өте түсінікті</button><button data-e="🙂 Жақсы түсіндім"><b>🙂</b>Жақсы түсіндім</button><button data-e="😐 Жартылай түсіндім"><b>😐</b>Жартылай</button><button data-e="🤔 Сұрағым бар"><b>🤔</b>Сұрағым бар</button></div>
+<p><b>2) Сабақтың қызықтылығы мен пайдасы (1–5):</b></p><div class="stars" id="stars"></div>
+<p><b>3) Ой-тілегің</b> (міндетті емес):</p><input type="text" id="wish" maxlength="150" placeholder="Бір қысқа ой немесе тілек">
+</section>
+<section><h2>8. Нәтижені жіберу</h2>
+<button id="send">Нәтижені жіберу</button><div id="res" style="margin-top:12px;font-weight:700"></div>
+</section></div>
+<section id="tsec" hidden><h2>👩‍🏫 Мұғалім панелі</h2>
+<div id="tlogin"><input type="password" id="pw" placeholder="Құпиясөз" style="max-width:260px;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:8px 12px"> <button id="tbtn">Кіру</button></div>
+<div id="tpanel" hidden><div class="wrap"><table id="tt"></table></div><p><button id="csv">CSV жүктеу</button> <button id="cp" class="alt">Көшіру</button> <span id="tm"></span></p></div>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const FN={СРЗНАЧ:'a',AVERAGE:'a',МАКС:'x',MAX:'x',МИН:'n',MIN:'n'};
+const L='ABCDEFGHIJ';
+// Task1: row1 header, col B=class, C..G=days, H avg, I max, J min
+const D1=[['8 «А»',12,15,10,18,14],['8 «Ә»',14,11,16,13,19],['8 «Б»',9,17,12,15,10],['8 «В»',20,13,14,11,16]];
+const D2=[['Дүйсенбі',30,60,30],['Сейсенбі',20,75,10],['Сәрсенбі',45,50,25],['Бейсенбі',15,90,30],['Жұма',35,45,10]];
+const calc=(k,a)=>k=='a'?a.reduce((s,v)=>s+v,0)/a.length:k=='x'?Math.max(...a):Math.min(...a);
+const fmt=v=>Math.round(v*100)/100;
+function build(id,head,data,firstCol,tc){ // tc: first result column index
+ const t=$(id),h='<tr><th></th>'+head.map((x,i)=>`<th>${x}<br><small>${L[i+1]}</small></th>`).join('')+'</tr>';
+ let r=h;
+ data.forEach((row,ri)=>{r+=`<tr><th>${ri+2}</th>`+row.map((v,ci)=>`<td>${v}</td>`).join('');
+  ['a','x','n'].forEach((k,ki)=>{const cell=`${id}_${ri}_${k}`;
+   if(ri==0){const rg=`${L[firstCol]}2:${L[firstCol+row.length-2]}2`;const f=k=='a'?'СРЗНАЧ':k=='x'?'МАКС':'МИН';
+    r+=`<td class="sample">=${f}(${rg})<br>= ${fmt(calc(k,row.slice(1)))}</td>`}
+   else r+=`<td><input type="text" data-t="${id}" data-r="${ri}" data-k="${k}" placeholder="формула / сан"><span class="fb"></span></td>`});
+  r+='</tr>'});
+ t.innerHTML=r;}
+build('t1',['Сынып','Дүйсенбі','Сейсенбі','Сәрсенбі','Бейсенбі','Жұма','Орташа','Ең көп','Ең аз'],D1,2);
+build('t2',['Күн','Кітап оқу','Үй тапсырмасы','Қайталау','Орташа','Ең көп','Ең аз'],D2,2);
+function evalIn(inp){
+ const t=inp.dataset.t,r=+inp.dataset.r,k=inp.dataset.k,data=t=='t1'?D1:D2;
+ const vals=data[r].slice(1),exp=calc(k,vals),s=inp.value.trim().replace(/\s+/g,'');
+ if(!s)return{st:'empty'};
+ let got;
+ if(s[0]=='='){
+  const m=s.match(/^=([A-Za-zА-Яа-яӘәҒғҚқҢңӨөҰұҮүІіҺһ]+)\(([A-Za-z])(\d+):([A-Za-z])(\d+)\)$/);
+  if(!m)return{st:'bad',txt:'Формула жазылуы қате'};
+  const fk=FN[m[1].toUpperCase()];if(!fk)return{st:'bad',txt:'Белгісіз функция'};
+  const c1=L.indexOf(m[2].toUpperCase()),c2=L.indexOf(m[4].toUpperCase()),r1=+m[3],r2=+m[5];
+  const g=(c,rw)=>{const d=t=='t1'?D1:D2;const rr=d[rw-2];return rr&&c>=2&&c-2<rr.length-1?rr[c-1]:null};
+  const a=[];for(let rw=Math.min(r1,r2);rw<=Math.max(r1,r2);rw++)for(let c=Math.min(c1,c2);c<=Math.max(c1,c2);c++){const v=g(c,rw);if(typeof v=='number')a.push(v)}
+  if(!a.length)return{st:'bad',txt:'Диапазон дұрыс емес'};
+  got=calc(fk,a);
+ }else{got=parseFloat(s.replace(',','.'));if(isNaN(got))return{st:'bad',txt:'Сан немесе формула жазыңыз'}}
+ const ok=Math.abs(got-exp)<0.01;
+ return{st:ok?'ok':'bad',txt:ok?`✅ Дұрыс: ${fmt(got)}`:`❌ Нәтиже: ${fmt(got)} — қайта тексеріңіз`};
+}
+document.querySelectorAll('td input').forEach(i=>i.addEventListener('input',()=>{const e=evalIn(i),f=i.nextElementSibling;f.className='fb '+(e.st=='ok'?'ok':'bad');f.textContent=e.txt||''}));
+function pts(id,max){const ins=[...document.querySelectorAll(`input[data-t="${id}"]`)];return max*ins.filter(i=>evalIn(i).st=='ok').length/ins.length}
+function chk(){const ok=$('nm').value.trim().length>2&&$('cl').value.trim().length>0;$('work').classList.toggle('lock',!ok);$('msg').className=ok?'ok':'bad';$('msg').textContent=ok?'✅ Дайынсыз, тапсырмаларды орындаңыз!':'⚠️ Тапсырмаларды орындау үшін аты-жөні мен сыныбыңызды енгізіңіз.'}
+['nm','cl'].forEach(i=>$(i).addEventListener('input',chk));chk();
+if(/[?&]mugalim/.test(location.search))$('tsec').hidden=false;
+const SCRIPT_URL='МҰНДА_GOOGLE_СІЛТЕМЕСІН_ҚОЙЫҢЫЗ';
+const hasURL=()=>SCRIPT_URL.startsWith('https://');
+$('send').onclick=async()=>{
+ const nm=$('nm').value.trim(),cl=$('cl').value.trim();if(!nm||!cl)return;
+ if($('pc').value.trim().length<5||$('ic').value.trim().length<5){$('res').className='bad';$('res').textContent='⚠️ Екі қорытындыны да жазыңыз.';return}
+ const q1=(document.querySelector('input[name=q1]:checked')||{}).value=='=',q2=$('q2').value.trim().length>=10;
+ const hw=Math.min(+$('self').value,(q1?1:0)+(q2?1:0)),p1=pts('t1',4),p2=pts('t2',4);
+ const total=Math.round((hw+p1+p2)*10)/10;
+ const rec={name:nm,cls:cl,score:total,emo:FB.emo,stars:FB.stars,wish:$('wish').value.trim(),ts:Date.now()};
+ let saved='құрылғыда сақталды';
+ try{if(hasURL()){await fetch(SCRIPT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(rec)});saved='мұғалімге жіберілді'}}catch(e){saved='құрылғыда сақталды (интернет қатесі)'}
+ try{const a=JSON.parse(localStorage.getItem('res')||'[]').filter(x=>!(x.name==nm&&x.cls==cl));a.push(rec);localStorage.setItem('res',JSON.stringify(a))}catch(e){}
+ $('res').className='ok';$('res').innerHTML=`🎉 ${nm}, ${cl}<br>Үй тапсырмасы: ${hw}/2 · 1-тапсырма: ${fmt(p1)}/4 · 2-тапсырма: ${fmt(p2)}/4<br><big>Қорытынды баға: ${total} / 10</big><br>Кері байланыс: ${FB.emo?FB.emo.split(' ')[0]:'—'} ${FB.stars?'★'.repeat(FB.stars):''}<br><small>Нәтиже ${saved}.</small>`;
+};
+let rows=[];
+$('tbtn').onclick=async()=>{
+ rows=[];
+ if(!hasURL()){alert('SCRIPT_URL көрсетілмеген');return}
+ try{const r=await fetch(SCRIPT_URL+'?pw='+encodeURIComponent($('pw').value));const j=await r.json();if(!j.ok){alert('Құпиясөз қате');return}rows=j.rows}catch(e){alert('Серверге қосыла алмады');return}
+ rows.sort((a,b)=>String(a.cls).localeCompare(b.cls)||String(a.name).localeCompare(b.name));
+ const tt=$('tt');tt.innerHTML='<tr><th>№</th><th>Аты-жөні</th><th>Сыныбы</th><th>Қорытынды баға (10)</th><th>Смайлик</th><th>Рейтинг</th><th>Ой-тілек</th></tr>';
+ rows.forEach((r,i)=>{const tr=tt.insertRow();rowVals(r,i).forEach(v=>{tr.insertCell().textContent=v})});
+ $('tlogin').hidden=true;$('tpanel').hidden=false;
+};
+const rowVals=(r,i)=>[i+1,r.name,r.cls,r.score,r.emo||'—',r.stars?'★'.repeat(r.stars)+' ('+r.stars+'/5)':'—',r.wish||''];
+const csvText=()=>'№;Аты-жөні;Сыныбы;Баға (10);Смайлик;Рейтинг;Ой-тілек\n'+rows.map((r,i)=>rowVals(r,i).map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\n');
+$('csv').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csvText()],{type:'text/csv'}));a.download='natizhe.csv';a.click()};
+$('cp').onclick=async()=>{try{await navigator.clipboard.writeText(csvText());$('tm').textContent='✅ Көшірілді'}catch(e){$('tm').textContent='Көшіру мүмкін болмады'}};
+// ---- Бекіту тапсырмасы: тек экранда тексереді, ештеңе сақтамайды ----
+function say(id,ok){const f=$(id);f.className='qf '+(ok?'ok':'bad');f.textContent=ok?'✅ Дұрыс!':'🤔 Қайта ойлан'}
+document.querySelectorAll('input[name=b1]').forEach(r=>r.addEventListener('change',()=>say('f1',r.value=='1')));
+document.querySelectorAll('input[name=b3]').forEach(r=>r.addEventListener('change',()=>say('f3',r.value=='1')));
+$('b2').addEventListener('input',e=>{const v=e.target.value.trim().replace(',','.');if(!v){$('f2').textContent='';return}say('f2',parseFloat(v)===19)});
+// ---- Кері байланыс ----
+const FB={emo:'',stars:0};
+document.querySelectorAll('#emo button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#emo button').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');FB.emo=b.dataset.e});
+const sb=$('stars');for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='★';b.setAttribute('aria-label',i+' жұлдыз');b.onclick=()=>{FB.stars=i;[...sb.children].forEach((x,j)=>x.classList.toggle('on',j<i))};sb.appendChild(b)}
+</script></body></html>
